@@ -1,9 +1,9 @@
 from __future__ import annotations
-
+from cs336_basics.bpe import train_bpe
 import os
 from collections.abc import Iterable
 from typing import IO, Any, BinaryIO
-
+from cs336_basics.tokenizer import Tokenizer
 import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
@@ -559,7 +559,7 @@ def get_tokenizer(
     Returns:
         A BPE tokenizer that uses the provided vocab, merges, and special tokens.
     """
-    raise NotImplementedError
+    return Tokenizer(vocab, merges, special_tokens)
 
 
 def run_train_bpe(
@@ -568,6 +568,7 @@ def run_train_bpe(
     special_tokens: list[str],
     **kwargs,
 ) -> tuple[dict[int, bytes], list[tuple[bytes, bytes]]]:
+
     """Given the path to an input corpus, run train a BPE tokenizer and
     output its vocabulary and merges.
 
@@ -589,4 +590,4 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+    return train_bpe(input_path, vocab_size, special_tokens)
